@@ -1,10 +1,15 @@
+
 (async()=>{
 const $=id=>document.getElementById(id), msg=s=>{$('status').textContent=s}, show=(id,b)=>$(id).classList.toggle('hidden',!b);
 const cfg=window.TILTO_CONFIG;
 if(!cfg?.url?.startsWith('https://')||!cfg?.key||cfg.key.startsWith('YOUR_')||!window.supabase){msg('Paskyrų sistema dar ruošiama.');return;}
 const db=window.supabase.createClient(cfg.url,cfg.key); const redirect=location.origin+'/profiliai.html';
 let user=null, rows=[], recovery=false;
-const categories={prof:'Profesionali slauga ir socialinė priežiūra',buitis:'Pagalba buityje ir draugija'};
+const categories={
+prof:'Profesionali slauga ir socialinė priežiūra',
+buitis:'Pagalba buityje ir draugija',
+social:'Socialinio darbuotojo profesionali konsultacija'
+};
 const fail=()=>msg('Veiksmo atlikti nepavyko. Patikrinkite duomenis arba bandykite vėliau.');
 async function run(fn){try{await fn()}catch(e){fail();}}
 function render(){const q=$('query').value.trim().toLocaleLowerCase('lt'), role=$('filterRole').value, cat=$('filterCategory').value;const filtered=rows.filter(r=>r.role===role&&(!cat||r.category===cat)&&(!q||(r.name+' '+r.city).toLocaleLowerCase('lt').includes(q)));$('results').replaceChildren();$('count').textContent=filtered.length?'Rasta: '+filtered.length:'Šiuo metu atitinkančių profilių nėra.';for(const r of filtered){const card=document.createElement('article');card.className='provider';for(const [tag,value] of [['h3',r.name],['p',r.city],['p',categories[r.category]],['p',r.description],['p',r.car&&r.role==='provider'?'Gali pavėžėti':''],['p',r.contact?'Kontaktas: '+r.contact:'Kontaktas nepaskelbtas']]){if(!value)continue;const el=document.createElement(tag);el.textContent=value;card.append(el)}$('results').append(card)}}
