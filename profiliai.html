@@ -1,3 +1,104 @@
+
 <!doctype html><html lang="lt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mano profilis – Slaugos tiltas</title><style>
 :root{--navy:#153b4a;--teal:#087e80;--light:#eaf7f5;--cream:#f8faf9;--muted:#607580}*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;background:var(--cream);color:var(--navy);line-height:1.55}header{background:#fff;border-bottom:1px solid #dfeae9;position:sticky;top:0;z-index:10}.wrap{max-width:1120px;margin:auto;padding:0 22px}.nav{display:flex;align-items:center;justify-content:space-between;gap:15px;min-height:72px}.brand{font-size:23px;font-weight:800;color:var(--navy);text-decoration:none}.brand span{color:var(--teal)}nav{display:flex;gap:18px;flex-wrap:wrap}nav a{color:var(--navy);text-decoration:none;font-weight:600;font-size:14px}nav a:hover{color:var(--teal)}.hero{background:linear-gradient(115deg,#e5f6f3,#f6faf8);padding:80px 0 72px}.hero-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:50px;align-items:center}h1{font-size:clamp(36px,5vw,62px);line-height:1.1;margin:12px 0 22px;letter-spacing:-1.7px}h2{font-size:clamp(26px,3vw,36px);margin:0 0 12px}h3{margin:0 0 10px}.eyebrow{color:var(--teal);font-weight:800;text-transform:uppercase;font-size:13px;letter-spacing:1.3px}.lead{font-size:19px;color:#4e6670;max-width:620px}.btn{display:inline-block;border:0;border-radius:12px;background:var(--teal);color:white;padding:13px 21px;text-decoration:none;font:inherit;font-weight:750;cursor:pointer}.btn.secondary{background:#fff;color:var(--teal);border:1px solid #a9d8d4}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}.hero-art{border-radius:28px;background:#fff;box-shadow:0 20px 55px #0b5b6020;padding:32px;text-align:center}.hero-art .symbol{font-size:88px}.hero-art strong{display:block;font-size:22px}.hero-art p{color:var(--muted)}section{padding:66px 0}.intro{color:var(--muted);max-width:760px;margin:0 0 28px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}.panel,.provider{background:white;border:1px solid #e0e9e8;border-radius:18px;padding:26px;box-shadow:0 5px 20px #183f4910}.panel .emoji{font-size:35px;margin-bottom:12px}.panel p,.provider p{color:var(--muted)}.tag{display:inline-block;padding:5px 10px;border-radius:100px;background:var(--light);color:#086b6d;font-size:12px;font-weight:750;margin:3px 4px 3px 0}.muted{color:var(--muted)}.search-area{background:#edf6f5}.filters{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0}.filters>*{flex:1;min-width:190px}input,select,textarea{width:100%;padding:13px;border:1px solid #cadbd9;border-radius:10px;font:inherit;background:#fff;color:var(--navy)}.providers{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.provider .avatar{width:55px;height:55px;display:grid;place-items:center;border-radius:50%;background:var(--light);font-size:25px;margin-bottom:14px}.provider h3{margin:0}.provider small{color:var(--muted)}.notice{border-left:4px solid var(--teal);background:#fff;padding:15px 18px;border-radius:8px;margin-top:20px}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.step{padding:20px;background:white;border-radius:16px}.number{color:var(--teal);font-weight:900;font-size:28px}.formbox{max-width:700px;background:white;border:1px solid #e0e9e8;border-radius:18px;padding:28px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{margin-bottom:15px}.field label{display:block;font-weight:650;margin-bottom:6px}.check{display:flex;gap:10px;align-items:flex-start}.check input{width:auto;margin-top:6px}footer{background:var(--navy);color:#e9f4f3;padding:35px 0}footer p{margin:6px 0;color:#c5d8dc}a{color:var(--teal)}.hidden{display:none!important}@media(max-width:800px){.hero-grid,.grid,.providers,.steps{grid-template-columns:1fr}.hero{padding:48px 0}.hero-art{display:none}.nav{align-items:flex-start;flex-direction:column;padding:14px 0}nav{gap:12px}.formgrid{grid-template-columns:1fr}section{padding:48px 0}}
-</style></head><body><header><div class="wrap nav"><a class="brand" href="/">✚ Slaugos <span>tiltas</span></a><nav><a href="/">Pradžia</a><a href="/privatumas.html">Privatumas</a></nav></div></header><main class="wrap"><section><h1>Slaugos tilto paskyra</h1><p id="status" role="status" aria-live="polite">Jungiamasi…</p><div id="auth" class="formbox hidden"><form id="login"><label>El. paštas<input id="email" type="email" required autocomplete="email"></label><label>Slaptažodis (bent 8 simboliai)<input id="password" type="password" minlength="8" autocomplete="current-password" required></label><div class="actions"><button class="btn" type="submit">Prisijungti</button><button class="btn secondary" type="button" id="signup">Sukurti paskyrą</button><button class="btn secondary" type="button" id="reset">Pamiršau slaptažodį</button></div></form></div><div id="recovery" class="formbox hidden"><form id="change"><label>Naujas slaptažodis<input id="newpass" type="password" minlength="8" required autocomplete="new-password"></label><button class="btn">Išsaugoti slaptažodį</button></form></div><div id="member" class="hidden"><button class="btn secondary" id="logout">Atsijungti</button><section><h2>Mano profilis</h2><p id="approval"></p><form id="profile" class="formbox"><div class="field"><label for="role">Registruojuosi kaip</label><select id="role"><option value="provider">Paslaugų teikėjas</option><option value="recipient">Paslaugų gavėjas</option></select></div><div class="field"><label for="name">Vardas</label><input id="name" maxlength="100" required></div><div class="field"><label for="city">Miestas / rajonas</label><input id="city" maxlength="120" required></div><div class="field"><label for="category">Kategorija</label><select id="category"><option value="prof">Profesionali slauga ir socialinė priežiūra</option><option value="buitis">Pagalba buityje ir draugija</option></select></div><div class="field"><label for="description">Trumpas prisistatymas arba pagalbos poreikis</label><textarea id="description" maxlength="1000" rows="4" placeholder="Nerašykite diagnozių, adresų ar kitų jautrių duomenų"></textarea></div><div class="field"><label for="contact">Kontaktas susisiekimui (neprivalomas)</label><input id="contact" maxlength="254" placeholder="El. paštas arba telefonas, kurį norite rodyti"></div><label class="check"><input type="checkbox" id="car">Galiu pavėžėti</label><label class="check"><input type="checkbox" id="visible">Noriu, kad mano vardas, vietovė, aprašymas ir nurodytas kontaktas būtų matomi prisijungusiems naudotojams po administratoriaus patvirtinimo. Galiu bet kada paslėpti profilį.</label><p class="muted">Paskelbdami profilį neskelbkite kito žmogaus duomenų. <a href="/privatumas.html">Privatumo politika</a>.</p><div class="actions"><button class="btn">Išsaugoti profilį</button><button class="btn secondary" type="button" id="delete">Pašalinti profilį</button></div></form></section><section><h2>Rasti žmones</h2><div class="filters"><select id="filterRole"><option value="provider">Paslaugų teikėjai</option><option value="recipient">Paslaugų gavėjai</option></select><input id="query" placeholder="Miestas arba vardas"><select id="filterCategory"><option value="">Visos kategorijos</option><option value="prof">Slauga ir socialinė priežiūra</option><option value="buitis">Pagalba buityje ir draugija</option></select></div><p id="count" role="status"></p><div id="results" class="providers"></div></section></div></section></main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="/profiliai-config.js"></script><script src="/profiliai.js"></script></body></html>
+</style></head>
+<body>
+<header>
+<div class="wrap nav">
+<a class="brand" href="/">✚ Slaugos <span>tiltas</span></a>
+<nav><a href="/">Pradžia</a><a href="/privatumas.html">Privatumas</a></nav>
+</div>
+</header>
+<main class="wrap">
+<section>
+<h1>Slaugos tilto paskyra</h1>
+<p id="status" role="status" aria-live="polite">Jungiamasi…</p>
+<div id="auth" class="formbox hidden">
+<form id="login">
+<label>El. paštas<input id="email" type="email" required autocomplete="email"></label>
+<label>Slaptažodis (bent 8 simboliai)<input id="password" type="password" minlength="8" autocomplete="current-password" required></label>
+<div class="actions">
+<button class="btn" type="submit">Prisijungti</button>
+<button class="btn secondary" type="button" id="signup">Sukurti paskyrą</button>
+<button class="btn secondary" type="button" id="reset">Pamiršau slaptažodį</button>
+</div>
+</form>
+</div>
+<div id="recovery" class="formbox hidden">
+<form id="change">
+<label>Naujas slaptažodis<input id="newpass" type="password" minlength="8" required autocomplete="new-password"></label>
+<button class="btn">Išsaugoti slaptažodį</button>
+</form>
+</div>
+<div id="member" class="hidden">
+<button class="btn secondary" id="logout">Atsijungti</button>
+<section>
+<h2>Mano profilis</h2>
+<p id="approval"></p>
+<form id="profile" class="formbox">
+<div class="field">
+<label for="role">Registruojuosi kaip</label>
+<select id="role">
+<option value="provider">Paslaugų teikėjas</option>
+<option value="recipient">Paslaugų gavėjas</option>
+</select>
+</div>
+<div class="field">
+<label for="name">Vardas</label>
+<input id="name" maxlength="100" required>
+</div>
+<div class="field">
+<label for="city">Miestas / rajonas</label>
+<input id="city" maxlength="120" required>
+</div>
+<div class="field">
+<label for="category">Kategorija</label>
+<select id="category">
+<option value="prof">Profesionali slauga ir socialinė priežiūra</option>
+<option value="buitis">Pagalba buityje ir draugija</option>
+<option value="social">Socialinio darbuotojo profesionali konsultacija</option>
+</select>
+</div>
+<div class="field">
+<label for="description">Trumpas prisistatymas arba pagalbos poreikis</label>
+<textarea id="description" maxlength="1000" rows="4" placeholder="Nerašykite diagnozių, adresų ar kitų jautrių duomenų"></textarea>
+</div>
+<div class="field">
+<label for="contact">Kontaktas susisiekimui (neprivalomas)</label>
+<input id="contact" maxlength="254" placeholder="El. paštas arba telefonas, kurį norite rodyti">
+</div>
+<label class="check"><input type="checkbox" id="car">Galiu pavėžėti</label>
+<label class="check"><input type="checkbox" id="visible">Noriu, kad mano vardas, vietovė, aprašymas ir nurodytas kontaktas būtų matomi prisijungusiems naudotojams po administratoriaus patvirtinimo. Galiu bet kada paslėpti profilį.</label>
+<p class="muted">Paskelbdami profilį neskelbkite kito žmogaus duomenų. <a href="/privatumas.html">Privatumo politika</a>.</p>
+<div class="actions">
+<button class="btn">Išsaugoti profilį</button>
+<button class="btn secondary" type="button" id="delete">Pašalinti profilį</button>
+</div>
+</form>
+</section>
+<section>
+<h2>Rasti žmones</h2>
+<div class="filters">
+<select id="filterRole">
+<option value="provider">Paslaugų teikėjai</option>
+<option value="recipient">Paslaugų gavėjai</option>
+</select>
+<input id="query" placeholder="Miestas arba vardas">
+<select id="filterCategory">
+<option value="">Visos kategorijos</option>
+<option value="prof">Slauga ir socialinė priežiūra</option>
+<option value="buitis">Pagalba buityje ir draugija</option>
+<option value="social">Socialinio darbuotojo profesionali konsultacija</option>
+</select>
+</div>
+<p id="count" role="status"></p>
+<div id="results" class="providers"></div>
+</section>
+</div>
+</section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/profiliai-config.js"></script>
+<script src="/profiliai.js"></script>
+</body>
+</html>
